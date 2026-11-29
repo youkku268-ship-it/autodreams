@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDreams — Автомойка и Детейлинг в Екатеринбурге</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg: #0A0B10; /* Глубокий космос */
+            --bg-card: #12141C;
+            --text: #F0F2F5;
+            --text-muted: #8B92A5;
+            --accent: #4F7CFF; /* Неоново-синий */
+            --accent-glow: rgba(79, 124, 255, 0.2);
+            --border: #222533;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+        h1, h2, h3, h4, .logo, .btn { font-family: 'Unbounded', sans-serif; }
+        
+        /* Шапка */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(10, 11, 16, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; color: #fff;}
+        .logo span { color: var(--accent); }
+        .header-right { display: flex; align-items: center; gap: 25px; }
+        .phone { font-size: 18px; font-weight: 600; color: #fff; text-decoration: none; transition: 0.3s; }
+        .phone:hover { color: var(--accent); }
+        .btn { background: var(--accent); color: #fff; padding: 12px 25px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; font-size: 15px; box-shadow: 0 0 15px var(--accent-glow); }
+        .btn:hover { background: #3A63D9; box-shadow: 0 0 25px var(--accent-glow); }
+
+        /* Главный экран */
+        .hero { position: relative; padding: 140px 5% 100px; text-align: center; background: linear-gradient(180deg, rgba(10,11,16,0.7) 0%, rgba(10,11,16,1) 100%), url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=2000&auto=format&fit=crop') center/cover; border-bottom: 1px solid var(--border); }
+        .hero h1 { font-size: 56px; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 20px; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 50px; }
+        .stat-item { text-align: center; }
+        .stat-num { font-family: 'Unbounded', sans-serif; font-size: 32px; font-weight: 800; color: var(--accent); }
+        .stat-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Услуги (Категории) */
+        .services-wrap { padding: 80px 5%; max-width: 1400px; margin: 0 auto; }
+        .category { margin-bottom: 60px; }
+        .category-title { font-size: 32px; margin-bottom: 30px; color: #fff; display: flex; align-items: center; gap: 15px; }
+        .category-title::before { content: ''; display: block; width: 40px; height: 4px; background: var(--accent); border-radius: 2px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .service-item { background: var(--bg-card); padding: 20px 25px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .service-item:hover { border-color: var(--accent); transform: translateX(5px); background: #181A24; }
+        .service-info h4 { font-size: 18px; font-weight: 600; margin-bottom: 4px; color: #fff; font-family: 'Inter', sans-serif;}
+        .service-info p { font-size: 13px; color: var(--text-muted); }
+        .service-price { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--accent); white-space: nowrap; padding-left: 15px; }
+
+        /* Запись */
+        .booking-section { background: var(--bg-card); margin: 40px 5%; border-radius: 20px; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .booking-left { padding: 60px; background: linear-gradient(135deg, #12141C 0%, #0A0B10 100%); display: flex; flex-direction: column; justify-content: center;}
+        .booking-left h2 { font-size: 40px; margin-bottom: 20px; }
+        .booking-left p { color: var(--text-muted); margin-bottom: 30px; }
+        .info-item { margin-bottom: 20px; }
+        .info-item strong { display: block; font-family: 'Unbounded', sans-serif; font-size: 12px; color: var(--accent); text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px;}
+        .info-item span { font-size: 16px; color: #fff; }
+
+        .booking-right { padding: 60px; background: #181A24; border-left: 1px solid var(--border); }
+        .booking-form { display: flex; flex-direction: column; gap: 15px; }
+        .booking-form input, .booking-form select { padding: 16px; border-radius: 8px; border: 1px solid var(--border); background: #0A0B10; color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; }
+        .booking-form input:focus, .booking-form select:focus { outline: none; border-color: var(--accent); }
+        .booking-form button { margin-top: 10px; padding: 18px; font-size: 18px; }
+
+        /* Футер */
+        footer { text-align: center; padding: 40px 5%; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; margin-top: 60px; }
+        footer p { margin-bottom: 8px; }
+        .footer-title { font-family: 'Unbounded', sans-serif; color: #fff; font-size: 18px; margin-bottom: 15px; }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 38px; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .booking-section { grid-template-columns: 1fr; }
+            .booking-left, .booking-right { padding: 40px 20px; }
+            .booking-right { border-left: none; border-top: 1px solid var(--border); }
+            header { flex-direction: column; gap: 15px; }
+            .header-right { flex-direction: column; gap: 15px; }
+            .service-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .service-price { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AUTO<span>DREAMS</span></div>
+        <div class="header-right">
+            <a href="tel:+79828482777" class="phone">+7 (982) 848-27-77</a>
+            <a href="#booking" class="btn">Записаться</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Премиальный уход<br>за вашим <span>автомобилем</span></h1>
+        <p>Круглосуточная автомойка и детейлинг-центр в Екатеринбурге. Работаем с любым классом авто и мототехникой.</p>
+        <a href="#booking" class="btn" style="font-size: 18px; padding: 16px 40px;">Записаться онлайн</a>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-num">4.9</div>
+                <div class="stat-label">Рейтинг Яндекс</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">24/7</div>
+                <div class="stat-label">Круглосуточно</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">2026</div>
+                <div class="stat-label">Хорошее место</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="services-wrap">
+        
+        <!-- Категория 1: Комплексы мойки -->
+        <div class="category">
+            <h2 class="category-title">Комплексы мойки</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-info"><h4>Комплекс Двухфазная мойка</h4></div>
+                    <div class="service-price">от 2300 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Комплекс Трехфазная мойка</h4></div>
+                    <div class="service-price">от 2700 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Комплекс Премиум мойка</h4></div>
+                    <div class="service-price">от 7000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Комплекс Уход за ЛКП</h4><p>Кислотный шампунь, удаление битумных пятен</p></div>
+                    <div class="service-price">6000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Комплекс Уход за кожей</h4></div>
+                    <div class="service-price">7500 ₽</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категория 2: Химчистка -->
+        <div class="category">
+            <h2 class="category-title">Химчистка салона</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-info"><h4>Полная химчистка салона</h4><p>Зависит от класса авто</p></div>
+                    <div class="service-price">от 18000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Химчистка пола</h4></div>
+                    <div class="service-price">от 6000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Химчистка потолка</h4></div>
+                    <div class="service-price">от 5000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Химчистка багажника</h4></div>
+                    <div class="service-price">от 3000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Химчистка 1 места (ткань)</h4></div>
+                    <div class="service-price">3000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Химчистка 1 места (кожа)</h4></div>
+                    <div class="service-price">2500 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Сильные загрязнения салона</h4></div>
+                    <div class="service-price">от 2100 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Уборка детского сидения</h4><p>Пылесос, безопасная химия</p></div>
+                    <div class="service-price">100 ₽</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категория 3: Детейлинг и защита -->
+        <div class="category">
+            <h2 class="category-title">Детейлинг и защита</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-info"><h4>Детейлинг мойка</h4><p>Максимальный уход</p></div>
+                    <div class="service-price">11000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Керамическое покрытие лобового стекла</h4></div>
+                    <div class="service-price">10000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Полировка кузова</h4></div>
+                    <div class="service-price">от 5000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Нанесение защитного воска</h4></div>
+                    <div class="service-price">550 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Чернение резины</h4></div>
+                    <div class="service-price">300 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Антидождь NanoGlass</h4></div>
+                    <div class="service-price">5000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Консервация пластика</h4></div>
+                    <div class="service-price">500 ₽</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категория 4: Дополнительно -->
+        <div class="category">
+            <h2 class="category-title">Дополнительные услуги</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-info"><h4>Сухой туман</h4><p>Ароматизация салона</p></div>
+                    <div class="service-price">1000 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Озонация салона</h4></div>
+                    <div class="service-price">1500 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Ремонт сколов и трещин</h4></div>
+                    <div class="service-price">от 1800 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Мойка двигателя техническая</h4></div>
+                    <div class="service-price">1500 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Мойка мотоциклов/скутеров</h4></div>
+                    <div class="service-price">800 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Мойка велосипедов</h4></div>
+                    <div class="service-price">400 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Мойка ковриков (4 шт)</h4></div>
+                    <div class="service-price">от 300 ₽</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info"><h4>Очистка педального узла</h4></div>
+                    <div class="service-price">200 ₽</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="booking-section" id="booking">
+        <div class="booking-left">
+            <h2>Записаться<br>на сервис</h2>
+            <p>Оставьте заявку, и мы перезвоним для уточнения деталей и подтверждения времени. Работаем 24/7.</p>
+            
+            <div class="info-item">
+                <strong>Адрес</strong>
+                <span>ул. Цвиллинга, 3, Екатеринбург</span>
+            </div>
+            <div class="info-item">
+                <strong>Телефон</strong>
+                <span>+7 (982) 848-27-77</span>
+            </div>
+            <div class="info-item">
+                <strong>Режим работы</strong>
+                <span>Круглосуточно, без выходных</span>
+            </div>
+        </div>
+        
+        <div class="booking-right">
+            <!-- ЗАМЕНИ ПОЧТУ НИЖЕ НА СВОЮ -->
+            <form class="booking-form" action="https://formsubmit.co/youkku268@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Новая запись (AutoDreams)!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="https://yandex.ru/maps/-/CXsiYROm"> 
+                
+                <input type="text" name="Имя" placeholder="Ваше имя" required>
+                <input type="tel" name="Телефон" placeholder="Ваш телефон" required>
+                
+                <select name="Услуга" required>
+                    <option value="" disabled selected>Выберите услугу</option>
+                    <option value="Мойка">Комплексная мойка</option>
+                    <option value="Детейлинг">Детейлинг / Полировка</option>
+                    <option value="Химчистка">Химчистка салона</option>
+                    <option value="Доп услуги">Дополнительные услуги</option>
+                    <option value="Другое">Другое</option>
+                </select>
+                
+                <input type="date" name="Дата" required>
+                <input type="time" name="Время" required>
+                
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-title">AUTODREAMS</div>
+        <p>г. Екатеринбург, ул. Цвиллинга, 3</p>
+        <p>Круглосуточно · +7 (982) 848-27-77</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #555;">Демо-лендинг для ознакомления.</p>
+    </footer>
+
+</body>
+</html>
